@@ -18,7 +18,7 @@ $("#nx").textContent=o?"hasta las "+(n<870?"14:30":"21:30"):"abre a las "+(n>=87
 if($("#ficha")){const open=sheet($("#ficha")),chips=(el,a)=>el.replaceChildren(...a.map(t=>Object.assign(document.createElement("span"),{textContent:t.trim()})));
 $$(".grid li").forEach(li=>{const go=()=>{$("#fi").src=li.querySelector("img").src;$("#fn").textContent=li.querySelector("span").textContent;$("#fp").textContent=li.querySelector("b").textContent;$("#fd").textContent=li.dataset.d;chips($("#fg"),li.dataset.i.split(","));$("#fing").hidden=!li.dataset.i;$("#flab").hidden=!!li.dataset.i;$("#ficha").classList.toggle("pack",li.classList.contains("pack"));$("#fal").hidden=!li.dataset.a;chips($("#fa"),li.dataset.a.split("·"));open()};
 li.onclick=go;li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
-const nv=$(".chipsnav"),as=$$(".chipsnav a");const spy=()=>{let id="golosinas";$$(".cat section").forEach(s=>{if(s.getBoundingClientRect().top<180)id=s.id});as.forEach(a=>{const on=a.hash==="#"+id;if(on&&!a.classList.contains("on"))nv.scrollTo({left:a.offsetLeft-nv.clientWidth/2+a.offsetWidth/2,behavior:"smooth"});a.classList.toggle("on",on)})};addEventListener("scroll",spy,{passive:true});spy()}
+const nv=$(".chipsnav"),as=$$(".chipsnav a");let pin="";const spy=()=>{let id="golosinas";$$(".cat section").forEach(s=>{if(s.getBoundingClientRect().top<230)id=s.id});if(pin)id=pin;else if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)id="latinos";as.forEach(a=>{const on=a.hash==="#"+id;if(on&&!a.classList.contains("on"))nv.scrollTo({left:a.offsetLeft-nv.clientWidth/2+a.offsetWidth/2,behavior:"smooth"});a.classList.toggle("on",on)})};as.forEach(x=>x.addEventListener("click",()=>{pin=x.hash.slice(1);spy()}));["touchstart","wheel","keydown"].forEach(ev=>addEventListener(ev,e=>{if(!e.target.closest||!e.target.closest(".chipsnav"))pin=""},{passive:true}));addEventListener("hashchange",spy);addEventListener("scroll",spy,{passive:true});spy()}
 // monta tu bolsa
 if($("#fill")){let size=$(".sizes .on"),bag=[];const max=()=>+size.dataset.max,names={};$$(".pk").forEach(b=>names[b.dataset.s]=b.dataset.n);
 const w=Candy.world($("#fill"),{walls:(y,W,H)=>{const k=Math.max(0,(y-(H-70))/70),m=6+k*k*34;return[m,W-m]}});
@@ -76,3 +76,6 @@ const save=async()=>{const a=document.createElement("a");a.href=URL.createObject
 $("#dl").onclick=save;
 $("#sh").onclick=async()=>{const file=new File([await blob()],"invitacion.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}}else save()};
 f.onsubmit=e=>e.preventDefault()}
+// reseña en grande, sin salir de la web
+if($("#rv")){const open=sheet($("#rv"));$$(".tickets article").forEach(t=>{const go=()=>{const d=t.dataset;$("#rvn").textContent=d.n;$("#rva").textContent=d.n[0];$("#rvs").textContent=d.s;$("#rvw").textContent=d.w;$("#rvt").textContent=d.t;open()};
+t.onclick=go;t.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}})}
