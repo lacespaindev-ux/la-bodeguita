@@ -16,7 +16,7 @@ const n=+p.hour*60+ +p.minute,o=(n>=600&&n<870)||(n>=1020&&n<1290);$("#st").text
 $("#nx").textContent=o?"hasta las "+(n<870?"14:30":"21:30"):"abre a las "+(n>=870&&n<1020?"17:00":"10:00")}
 // catálogo
 if($("#ficha")){const open=sheet($("#ficha")),chips=(el,a)=>el.replaceChildren(...a.map(t=>Object.assign(document.createElement("span"),{textContent:t.trim()})));
-$$(".grid li").forEach(li=>{const go=()=>{$("#fi").src=li.querySelector("img").src;$("#fn").textContent=li.querySelector("span").textContent;$("#fp").textContent=li.querySelector("b").textContent;$("#fd").textContent=li.dataset.d;chips($("#fg"),li.dataset.i.split(","));$("#fal").hidden=!li.dataset.a;chips($("#fa"),li.dataset.a.split("·"));open()};
+$$(".grid li").forEach(li=>{const go=()=>{$("#fi").src=li.querySelector("img").src;$("#fn").textContent=li.querySelector("span").textContent;$("#fp").textContent=li.querySelector("b").textContent;$("#fd").textContent=li.dataset.d;chips($("#fg"),li.dataset.i.split(","));$("#fing").hidden=!li.dataset.i;$("#flab").hidden=!!li.dataset.i;$("#ficha").classList.toggle("pack",li.classList.contains("pack"));$("#fal").hidden=!li.dataset.a;chips($("#fa"),li.dataset.a.split("·"));open()};
 li.onclick=go;li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
 const nv=$(".chipsnav"),as=$$(".chipsnav a");const spy=()=>{let id="golosinas";$$(".cat section").forEach(s=>{if(s.getBoundingClientRect().top<180)id=s.id});as.forEach(a=>{const on=a.hash==="#"+id;if(on&&!a.classList.contains("on"))nv.scrollTo({left:a.offsetLeft-nv.clientWidth/2+a.offsetWidth/2,behavior:"smooth"});a.classList.toggle("on",on)})};addEventListener("scroll",spy,{passive:true});spy()}
 // monta tu bolsa
