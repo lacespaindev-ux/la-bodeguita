@@ -55,7 +55,7 @@ const mv=$("#mv"),orient=e=>{if(e.gamma==null)return;w.tilt(Math.max(-1,Math.min
 mv.onclick=async()=>{w.jump();if(window.DeviceOrientationEvent){try{if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=="granted")return}catch(e){return}addEventListener("deviceorientation",orient);mv.textContent="¡Agítalas!"}}}
 // invitaciones
 if($("#inv")){const cv=$("#inv"),g=cv.getContext("2d"),f=$("#if");
-const TH={fresa:["#ff5d8f","#fff","#ffe3ec"],menta:["#2bbd92","#fff","#dff7ee"],cielo:["#3a8dff","#fff","#e0edff"],limon:["#ffd23f","#5a1a22","#fff6cf"]};let th="fresa";
+const TH={granate:["#6f1620","#fff","#fbeee6"],fresa:["#ff5d8f","#fff","#ffe3ec"],menta:["#2bbd92","#fff","#dff7ee"],cielo:["#3a8dff","#fff","#e0edff"],limon:["#ffd23f","#5a1a22","#fff6cf"]};let th="granate";
 const fit=(t,y,s,max=880,font="Fredoka",wt=600)=>{do{g.font=`${wt} ${s}px ${font}`}while(g.measureText(t).width>max&&(s-=2)>20);g.fillText(t,540,y)};
 function draw(){const [bg,ink,soft]=TH[th],v=id=>$("#"+id).value.trim();g.fillStyle=bg;g.fillRect(0,0,1080,1350);
 let k=0;const K=Candy.kinds;const put=(x,y)=>{const s=150+(k%3)*24;g.save();g.translate(x,y);g.rotate((k*1.9)%6.28);g.drawImage(Candy.sprite(K[k%K.length],k),-s/2,-s/2,s,s);g.restore();k++};
